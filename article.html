@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مقال | قوة</title>
+<link rel="icon" type="image/png" href="assets/logo-stone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#181410;--bg-2:#221d17;--line:#39322a;--line-soft:#2e2820;--stone:#cdbfa6;--stone-bright:#e6dccd;--text:#ece3d6;--muted:#a3957f;--muted-2:#776c5b;--maxw:760px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.95;font-weight:300;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+header{position:sticky;top:0;z-index:50;background:rgba(24,20,16,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:84px;max-width:1180px;margin:0 auto;padding:0 28px}
+.brand img{height:34px}
+.menu{display:flex;gap:30px}.menu a{color:var(--muted);font-size:.96rem}.menu a:hover{color:var(--stone)}
+article{padding:60px 0 100px}
+.back{color:var(--muted);font-size:.9rem;display:inline-block;margin-bottom:26px}
+.back:hover{color:var(--stone)}
+h1{font-size:clamp(1.8rem,4.5vw,2.6rem);font-weight:700;line-height:1.4;margin-bottom:14px}
+.meta{color:var(--stone);font-size:.88rem;margin-bottom:30px}
+.cover{width:100%;border-radius:14px;border:1px solid var(--line);margin-bottom:34px;max-height:420px;object-fit:cover}
+.body{font-size:1.12rem;color:#ded5c7;white-space:pre-wrap}
+.state{padding:120px 0;text-align:center;color:var(--muted)}
+footer{background:#13100c;border-top:1px solid var(--line);padding:48px 0;text-align:center;color:var(--muted-2);font-size:.86rem}
+footer a:hover{color:var(--stone)}
+@media(max-width:680px){.menu{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a href="index.html" class="brand" aria-label="قوة"><img src="assets/logo-stone.png" alt="قوة"></a>
+    <nav class="menu">
+      <a href="index.html">الرئيسية</a>
+      <a href="index.html#episodes">الحلقات</a>
+      <a href="articles.html">المقالات</a>
+      <a href="index.html#about">عن قوة</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <article id="art"><div class="state" id="state">جارٍ التحميل…</div></article>
+</div>
+
+<footer><div class="wrap">© <span id="y">٢٠٢٤</span> قوة · Qowwah — <a href="articles.html">كل المقالات</a></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/config.js"></script>
+<script>
+const AR='٠١٢٣٤٥٦٧٨٩',ar=s=>String(s).replace(/[0-9]/g,d=>AR[+d]);
+document.getElementById('y').textContent=ar(new Date().getFullYear());
+const MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const fmt=d=>{if(!d)return'';const p=String(d).split('-');return p.length<3?d:ar(parseInt(p[2],10))+' '+MON[parseInt(p[1],10)-1]+' '+ar(p[0]);};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const id=new URLSearchParams(location.search).get('id');
+const cfg=window.QOWWAH_CONFIG||{};const state=document.getElementById('state');
+if(!id){state.textContent='لم يُحدّد المقال.';}
+else if(!cfg.SUPABASE_URL||!cfg.SUPABASE_ANON_KEY){state.textContent='سيتم عرض المقال بعد ربط قاعدة البيانات.';}
+else{
+  const sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
+  sb.from('qowwah_articles').select('*').eq('id',id).eq('published',true).maybeSingle()
+   .then(({data,error})=>{
+     if(error||!data){state.textContent='المقال غير موجود.';return;}
+     document.title=(data.title||'مقال')+' | قوة';
+     const cover=data.cover_url?`<img class="cover" src="${esc(data.cover_url)}" alt="">`:'';
+     document.getElementById('art').innerHTML=
+       `<a href="articles.html" class="back">→ كل المقالات</a>
+        <h1>${esc(data.title)}</h1>
+        <div class="meta">${fmt(data.published_date)}</div>
+        ${cover}
+        <div class="body">${esc(data.body)}</div>`;
+   });
+}
+</script>
+</body>
+</html>

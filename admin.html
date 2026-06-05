@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة التحكم | قوة</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="assets/logo-stone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#181410;--bg-2:#221d17;--bg-3:#2a241d;--line:#39322a;--line-soft:#2e2820;--stone:#cdbfa6;--stone-bright:#e6dccd;--text:#ece3d6;--muted:#a3957f;--muted-2:#776c5b;--radius:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-weight:300;-webkit-font-smoothing:antialiased}
+a{color:var(--stone)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;gap:7px;font-family:inherit;font-weight:500;font-size:.95rem;padding:11px 20px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer;transition:all .2s}
+.btn:hover{border-color:var(--stone);color:var(--stone-bright)}
+.btn.primary{background:var(--stone);color:#241f17;border-color:var(--stone);font-weight:600}
+.btn.primary:hover{background:var(--stone-bright)}
+.btn.danger{border-color:#5e3b34;color:#d49a8e}.btn.danger:hover{background:#3a201b;color:#e7b5a9}
+.btn.sm{padding:7px 13px;font-size:.85rem}
+input,textarea,select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 14px;color:var(--text);font-family:inherit;font-size:.97rem;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--stone)}
+label{display:block;font-size:.85rem;color:var(--muted);margin:0 0 6px}
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.login .card{background:var(--bg-2);border:1px solid var(--line);border-radius:18px;padding:40px;width:100%;max-width:380px;text-align:center}
+.login img{height:42px;margin:0 auto 22px}
+.login h1{font-size:1.3rem;font-weight:600;margin-bottom:6px}
+.login p{color:var(--muted);font-size:.9rem;margin-bottom:26px}
+.login .field{text-align:right;margin-bottom:14px}
+/* app */
+.topbar{border-bottom:1px solid var(--line);background:rgba(24,20,16,.96);position:sticky;top:0;z-index:10}
+.topbar .row{display:flex;align-items:center;justify-content:space-between;height:70px}
+.topbar img{height:30px}
+.tabs{display:flex;gap:8px;margin:28px 0 22px}
+.tab{padding:9px 20px;border-radius:999px;border:1px solid var(--line);color:var(--muted);cursor:pointer;font-size:.95rem}
+.tab.active{background:var(--stone);color:#241f17;border-color:var(--stone);font-weight:600}
+.panel{display:none}.panel.active{display:block}
+.formcard{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-bottom:30px}
+.formcard h2{font-size:1.1rem;font-weight:600;margin-bottom:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{margin-bottom:14px}
+.row-actions{display:flex;gap:10px;align-items:center;margin-top:8px}
+.checkline{display:flex;align-items:center;gap:9px;color:var(--muted)}
+.checkline input{width:auto}
+.thumbprev{height:48px;border-radius:8px;border:1px solid var(--line);margin-top:8px;display:none}
+.list{display:flex;flex-direction:column;gap:12px;padding-bottom:60px}
+.item{background:var(--bg-2);border:1px solid var(--line-soft);border-radius:var(--radius);padding:14px 16px;display:flex;align-items:center;gap:14px}
+.item img{width:84px;height:48px;object-fit:cover;border-radius:7px;flex:0 0 auto;background:var(--bg-3)}
+.item .info{flex:1;min-width:0}
+.item .info h3{font-size:1rem;font-weight:600}
+.item .info .sub{color:var(--muted);font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{font-size:.72rem;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.badge.off{color:#d49a8e;border-color:#5e3b34}
+.msg{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--bg-3);border:1px solid var(--line);padding:12px 22px;border-radius:10px;font-size:.92rem;opacity:0;transition:opacity .25s;z-index:50}
+.msg.show{opacity:1}.msg.ok{border-color:#3f5e44;color:#9ec6a3}.msg.err{border-color:#5e3b34;color:#d49a8e}
+.empty{color:var(--muted);text-align:center;padding:40px}
+.notcfg{max-width:680px;margin:80px auto;background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:34px;line-height:1.9}
+.notcfg code{background:var(--bg-3);padding:2px 7px;border-radius:6px;color:var(--stone)}
+@media(max-width:620px){.grid2{grid-template-columns:1fr}.item img{display:none}}
+</style>
+</head>
+<body>
+
+<!-- not configured notice -->
+<div id="notcfg" class="notcfg" style="display:none">
+  <h2 style="font-weight:600;margin-bottom:10px">إعداد مطلوب</h2>
+  افتح الملف <code>assets/config.js</code> وأضف <code>SUPABASE_URL</code> و <code>SUPABASE_ANON_KEY</code> من
+  Supabase → Project Settings → API. بعدها حدّث هذه الصفحة. (التفاصيل في ملف README.)
+</div>
+
+<!-- login -->
+<div id="login" class="login" style="display:none">
+  <div class="card">
+    <img src="assets/logo-stone.png" alt="قوة">
+    <h1>لوحة التحكم</h1>
+    <p>سجّل الدخول لإدارة المحتوى</p>
+    <form id="loginForm">
+      <div class="field"><label>البريد الإلكتروني</label><input type="email" id="email" required></div>
+      <div class="field"><label>كلمة المرور</label><input type="password" id="password" required></div>
+      <button class="btn primary" style="width:100%" type="submit">دخول</button>
+      <div id="loginMsg" style="color:#d49a8e;font-size:.88rem;margin-top:12px;min-height:1em"></div>
+    </form>
+  </div>
+</div>
+
+<!-- app -->
+<div id="app" style="display:none">
+  <div class="topbar"><div class="wrap row">
+    <img src="assets/logo-stone.png" alt="قوة">
+    <div style="display:flex;align-items:center;gap:14px">
+      <a href="index.html" class="btn sm" target="_blank">عرض الموقع ↗</a>
+      <span id="whoami" style="color:var(--muted);font-size:.85rem"></span>
+      <button id="logout" class="btn sm">خروج</button>
+    </div>
+  </div></div>
+
+  <div class="wrap">
+    <div class="tabs">
+      <div class="tab active" data-tab="ep">الحلقات</div>
+      <div class="tab" data-tab="ar">المقالات</div>
+    </div>
+
+    <!-- EPISODES -->
+    <div class="panel active" id="panel-ep">
+      <div class="formcard">
+        <h2 id="epFormTitle">إضافة حلقة</h2>
+        <form id="epForm">
+          <input type="hidden" id="ep_id">
+          <div class="grid2">
+            <div class="field"><label>عنوان الحلقة *</label><input id="ep_title" required></div>
+            <div class="field"><label>رقم الحلقة</label><input id="ep_number" type="number" inputmode="numeric"></div>
+          </div>
+          <div class="field"><label>الوصف</label><textarea id="ep_desc" rows="2"></textarea></div>
+          <div class="grid2">
+            <div class="field"><label>المدة (مثل 52:48)</label><input id="ep_duration"></div>
+            <div class="field"><label>تاريخ النشر</label><input id="ep_date" type="date"></div>
+          </div>
+          <div class="field"><label>رابط الحلقة (يوتيوب / صوت)</label><input id="ep_media" type="url" placeholder="https://..."></div>
+          <div class="grid2">
+            <div class="field"><label>الصورة المصغّرة</label><input id="ep_thumb" type="file" accept="image/*"><img class="thumbprev" id="ep_thumbprev"></div>
+            <div class="field"><label>الترتيب (الأكبر يظهر أولاً)</label><input id="ep_order" type="number" value="0"></div>
+          </div>
+          <label class="checkline"><input type="checkbox" id="ep_pub" checked> منشور</label>
+          <div class="row-actions">
+            <button class="btn primary" type="submit">حفظ</button>
+            <button class="btn" type="button" id="epReset">جديد / تفريغ</button>
+          </div>
+        </form>
+      </div>
+      <div class="list" id="epList"><div class="empty">جارٍ التحميل…</div></div>
+    </div>
+
+    <!-- ARTICLES -->
+    <div class="panel" id="panel-ar">
+      <div class="formcard">
+        <h2 id="arFormTitle">إضافة مقال</h2>
+        <form id="arForm">
+          <input type="hidden" id="ar_id">
+          <div class="field"><label>عنوان المقال *</label><input id="ar_title" required></div>
+          <div class="field"><label>مقتطف قصير</label><textarea id="ar_excerpt" rows="2"></textarea></div>
+          <div class="field"><label>نص المقال</label><textarea id="ar_body" rows="8"></textarea></div>
+          <div class="grid2">
+            <div class="field"><label>صورة الغلاف</label><input id="ar_cover" type="file" accept="image/*"><img class="thumbprev" id="ar_coverprev"></div>
+            <div class="field"><label>تاريخ النشر</label><input id="ar_date" type="date"></div>
+          </div>
+          <div class="grid2">
+            <div class="field"><label>المعرّف (slug) — اختياري</label><input id="ar_slug" placeholder="quwwat-al-qarar"></div>
+            <div class="field"><label>الترتيب</label><input id="ar_order" type="number" value="0"></div>
+          </div>
+          <label class="checkline"><input type="checkbox" id="ar_pub" checked> منشور</label>
+          <div class="row-actions">
+            <button class="btn primary" type="submit">حفظ</button>
+            <button class="btn" type="button" id="arReset">جديد / تفريغ</button>
+          </div>
+        </form>
+      </div>
+      <div class="list" id="arList"><div class="empty">جارٍ التحميل…</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="msg" id="msg"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/config.js"></script>
+<script>
+const cfg=window.QOWWAH_CONFIG||{};
+const $=id=>document.getElementById(id);
+const AR='٠١٢٣٤٥٦٧٨٩',ar=s=>String(s).replace(/[0-9]/g,d=>AR[+d]);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const BUCKET='qowwah-media';
+let sb=null;
+function toast(t,kind){const m=$('msg');m.textContent=t;m.className='msg show '+(kind||'');setTimeout(()=>m.className='msg',2600);}
+
+if(!cfg.SUPABASE_URL||!cfg.SUPABASE_ANON_KEY){$('notcfg').style.display='block';}
+else if(!window.supabase){$('notcfg').style.display='block';$('notcfg').innerHTML='<h2 style="font-weight:600;margin-bottom:10px">تعذّر تحميل مكتبة Supabase</h2>تحقق من اتصال الإنترنت ثم حدّث الصفحة.';}
+else{
+  sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
+  init();
+}
+
+async function init(){
+  const {data:{session}}=await sb.auth.getSession();
+  session?showApp(session):showLogin();
+  sb.auth.onAuthStateChange((_e,s)=>{s?showApp(s):showLogin();});
+}
+function showLogin(){$('login').style.display='grid';$('app').style.display='none';}
+function isAdmin(email){const list=(cfg.ADMIN_EMAILS||[]).map(e=>e.toLowerCase());return list.length===0||list.includes((email||'').toLowerCase());}
+async function showApp(session){
+  const email=session.user.email;
+  if(!isAdmin(email)){$('loginMsg').textContent='هذا الحساب غير مصرّح له بالإدارة.';await sb.auth.signOut();return;}
+  $('login').style.display='none';$('app').style.display='block';
+  $('whoami').textContent=email;
+  loadEpisodes();loadArticles();
+}
+
+/* ---- login ---- */
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();$('loginMsg').textContent='جارٍ الدخول…';
+  const {error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+  if(error)$('loginMsg').textContent='تعذّر الدخول: تأكد من البريد وكلمة المرور.';
+});
+$('logout').addEventListener('click',()=>sb.auth.signOut());
+
+/* ---- tabs ---- */
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');$('panel-'+t.dataset.tab).classList.add('active');
+}));
+
+/* ---- image preview ---- */
+function preview(input,img){input.addEventListener('change',()=>{const f=input.files[0];if(f){img.src=URL.createObjectURL(f);img.style.display='block';}});}
+preview($('ep_thumb'),$('ep_thumbprev'));preview($('ar_cover'),$('ar_coverprev'));
+
+async function uploadImage(file,folder){
+  const ext=(file.name.split('.').pop()||'jpg').toLowerCase();
+  const path=`${folder}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
+  const {error}=await sb.storage.from(BUCKET).upload(path,file,{upsert:true,cacheControl:'3600'});
+  if(error)throw error;
+  return sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+}
+
+/* ================= EPISODES ================= */
+const epForm=$('epForm');
+function epClear(){epForm.reset();$('ep_id').value='';$('ep_pub').checked=true;$('ep_order').value=0;$('ep_thumbprev').style.display='none';$('epFormTitle').textContent='إضافة حلقة';}
+$('epReset').addEventListener('click',epClear);
+async function loadEpisodes(){
+  const {data,error}=await sb.from('qowwah_episodes').select('*').order('sort_order',{ascending:false}).order('published_date',{ascending:false});
+  const list=$('epList');
+  if(error){list.innerHTML='<div class="empty">تعذّر التحميل.</div>';return;}
+  if(!data.length){list.innerHTML='<div class="empty">لا توجد حلقات بعد.</div>';return;}
+  list.innerHTML='';
+  data.forEach(e=>{
+    const el=document.createElement('div');el.className='item';
+    el.innerHTML=`<img src="${esc(e.thumbnail_url||'assets/ep1.jpg')}" alt="">
+      <div class="info"><h3>${esc(e.title)}</h3>
+      <div class="sub">${e.episode_number?('الحلقة '+ar(e.episode_number)+' · '):''}${esc(e.duration||'')} ${e.published_date?('· '+ar(e.published_date)):''}</div></div>
+      <span class="badge ${e.published?'':'off'}">${e.published?'منشور':'مخفي'}</span>
+      <button class="btn sm" data-edit>تعديل</button>
+      <button class="btn sm danger" data-del>حذف</button>`;
+    el.querySelector('[data-edit]').onclick=()=>epEdit(e);
+    el.querySelector('[data-del]').onclick=()=>epDelete(e);
+    list.appendChild(el);
+  });
+}
+function epEdit(e){
+  $('ep_id').value=e.id;$('ep_title').value=e.title||'';$('ep_number').value=e.episode_number||'';
+  $('ep_desc').value=e.description||'';$('ep_duration').value=e.duration||'';$('ep_date').value=e.published_date||'';
+  $('ep_media').value=e.media_url||'';$('ep_order').value=e.sort_order||0;$('ep_pub').checked=!!e.published;
+  if(e.thumbnail_url){$('ep_thumbprev').src=e.thumbnail_url;$('ep_thumbprev').style.display='block';}else $('ep_thumbprev').style.display='none';
+  $('epFormTitle').textContent='تعديل حلقة';window.scrollTo({top:0,behavior:'smooth'});
+}
+async function epDelete(e){
+  if(!confirm('حذف الحلقة: '+e.title+'؟'))return;
+  const {error}=await sb.from('qowwah_episodes').delete().eq('id',e.id);
+  if(error)return toast('تعذّر الحذف','err');
+  toast('تم الحذف','ok');loadEpisodes();
+}
+epForm.addEventListener('submit',async e=>{
+  e.preventDefault();
+  try{
+    const rec={
+      title:$('ep_title').value.trim(),
+      episode_number:$('ep_number').value?parseInt($('ep_number').value):null,
+      description:$('ep_desc').value.trim()||null,
+      duration:$('ep_duration').value.trim()||null,
+      published_date:$('ep_date').value||null,
+      media_url:$('ep_media').value.trim()||null,
+      sort_order:parseInt($('ep_order').value||'0'),
+      published:$('ep_pub').checked
+    };
+    const f=$('ep_thumb').files[0];
+    if(f)rec.thumbnail_url=await uploadImage(f,'episodes');
+    const id=$('ep_id').value;
+    const q=id?sb.from('qowwah_episodes').update(rec).eq('id',id):sb.from('qowwah_episodes').insert(rec);
+    const {error}=await q;if(error)throw error;
+    toast('تم الحفظ','ok');epClear();loadEpisodes();
+  }catch(err){toast('خطأ: '+(err.message||'تعذّر الحفظ'),'err');}
+});
+
+/* ================= ARTICLES ================= */
+const arForm=$('arForm');
+function arClear(){arForm.reset();$('ar_id').value='';$('ar_pub').checked=true;$('ar_order').value=0;$('ar_coverprev').style.display='none';$('arFormTitle').textContent='إضافة مقال';}
+$('arReset').addEventListener('click',arClear);
+async function loadArticles(){
+  const {data,error}=await sb.from('qowwah_articles').select('*').order('sort_order',{ascending:false}).order('published_date',{ascending:false});
+  const list=$('arList');
+  if(error){list.innerHTML='<div class="empty">تعذّر التحميل.</div>';return;}
+  if(!data.length){list.innerHTML='<div class="empty">لا توجد مقالات بعد.</div>';return;}
+  list.innerHTML='';
+  data.forEach(a=>{
+    const el=document.createElement('div');el.className='item';
+    el.innerHTML=`<img src="${esc(a.cover_url||'assets/about.jpg')}" alt="">
+      <div class="info"><h3>${esc(a.title)}</h3><div class="sub">${esc(a.excerpt||'')}</div></div>
+      <span class="badge ${a.published?'':'off'}">${a.published?'منشور':'مخفي'}</span>
+      <button class="btn sm" data-edit>تعديل</button>
+      <button class="btn sm danger" data-del>حذف</button>`;
+    el.querySelector('[data-edit]').onclick=()=>arEdit(a);
+    el.querySelector('[data-del]').onclick=()=>arDelete(a);
+    list.appendChild(el);
+  });
+}
+function arEdit(a){
+  $('ar_id').value=a.id;$('ar_title').value=a.title||'';$('ar_excerpt').value=a.excerpt||'';
+  $('ar_body').value=a.body||'';$('ar_date').value=a.published_date||'';$('ar_slug').value=a.slug||'';
+  $('ar_order').value=a.sort_order||0;$('ar_pub').checked=!!a.published;
+  if(a.cover_url){$('ar_coverprev').src=a.cover_url;$('ar_coverprev').style.display='block';}else $('ar_coverprev').style.display='none';
+  $('arFormTitle').textContent='تعديل مقال';window.scrollTo({top:0,behavior:'smooth'});
+}
+async function arDelete(a){
+  if(!confirm('حذف المقال: '+a.title+'؟'))return;
+  const {error}=await sb.from('qowwah_articles').delete().eq('id',a.id);
+  if(error)return toast('تعذّر الحذف','err');
+  toast('تم الحذف','ok');loadArticles();
+}
+arForm.addEventListener('submit',async e=>{
+  e.preventDefault();
+  try{
+    const rec={
+      title:$('ar_title').value.trim(),
+      excerpt:$('ar_excerpt').value.trim()||null,
+      body:$('ar_body').value.trim()||null,
+      published_date:$('ar_date').value||null,
+      slug:$('ar_slug').value.trim()||null,
+      sort_order:parseInt($('ar_order').value||'0'),
+      published:$('ar_pub').checked
+    };
+    const f=$('ar_cover').files[0];
+    if(f)rec.cover_url=await uploadImage(f,'articles');
+    const id=$('ar_id').value;
+    const q=id?sb.from('qowwah_articles').update(rec).eq('id',id):sb.from('qowwah_articles').insert(rec);
+    const {error}=await q;if(error)throw error;
+    toast('تم الحفظ','ok');arClear();loadArticles();
+  }catch(err){toast('خطأ: '+(err.message||'تعذّر الحفظ'),'err');}
+});
+</script>
+</body>
+</html>

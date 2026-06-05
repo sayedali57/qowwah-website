@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قوة | Qowwah — تقوية الفرد المسلم</title>
+<meta name="description" content="مشروع إعلامي وبودكاست لبناء القوة في الإيمان، النفس، العقل، الجسد، والعمل.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="قوة | Qowwah — تقوية الفرد المسلم">
+<meta property="og:description" content="مشروع إعلامي وبودكاست لبناء القوة في الإيمان، النفس، العقل، الجسد، والعمل.">
+<meta property="og:image" content="assets/banner.png">
+<meta property="og:url" content="https://qowwah.com">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/logo-stone.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#181410;          /* deep warm brown */
+  --bg-2:#221d17;        /* cards */
+  --bg-3:#2a241d;
+  --line:#39322a;
+  --line-soft:#2e2820;
+  --stone:#cdbfa6;       /* brand stone (from banner) */
+  --stone-bright:#e6dccd;
+  --text:#ece3d6;
+  --muted:#a3957f;
+  --muted-2:#776c5b;
+  --radius:14px;
+  --maxw:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;background:var(--bg);color:var(--text);
+  line-height:1.85;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+section{padding:92px 0}
+h1,h2,h3{font-weight:600;line-height:1.4}
+.sec-title{text-align:center;font-size:clamp(1.6rem,3.6vw,2.1rem);color:var(--text);font-weight:600;
+  letter-spacing:.5px;margin-bottom:50px;position:relative;padding-bottom:18px}
+.sec-title::after{content:"";position:absolute;bottom:0;inset-inline-start:50%;transform:translateX(50%);
+  width:54px;height:2px;background:var(--stone);opacity:.7}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:inherit;font-weight:500;
+  font-size:.97rem;padding:13px 26px;border-radius:10px;border:1px solid var(--line);background:transparent;
+  color:var(--text);cursor:pointer;transition:all .22s;white-space:nowrap}
+.btn:hover{border-color:var(--stone);color:var(--stone-bright)}
+.btn.primary{background:var(--stone);color:#241f17;border-color:var(--stone);font-weight:600}
+.btn.primary:hover{background:var(--stone-bright)}
+.btn svg{width:16px;height:16px}
+
+/* ---------- Header ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s;
+  background:transparent;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(24,20,16,.92);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:84px}
+.brand img{height:34px}
+.menu{display:flex;align-items:center;gap:34px}
+.menu a{color:var(--muted);font-weight:400;font-size:.98rem;transition:color .2s;position:relative;padding:6px 0}
+.menu a:hover{color:var(--text)}
+.menu a.active{color:var(--stone)}
+.menu a.active::after{content:"";position:absolute;bottom:0;inset-inline:0;height:2px;background:var(--stone)}
+.nav-toggle{display:none;background:none;border:none;color:var(--text);font-size:1.6rem;cursor:pointer}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;
+  overflow:hidden;
+  background:radial-gradient(1200px 760px at 15% -8%, rgba(208,193,178,.17), transparent 56%),
+             linear-gradient(152deg,#2b251d 0%,#1d1812 58%,#161109 100%)}
+.hero::before{content:"";position:absolute;inset:-30%;pointer-events:none;
+  background:repeating-linear-gradient(118deg, transparent 0 48px, rgba(214,201,182,.05) 48px 55px, transparent 55px 112px);
+  -webkit-mask:radial-gradient(72% 64% at 17% 0%, #000 0%, transparent 70%);
+          mask:radial-gradient(72% 64% at 17% 0%, #000 0%, transparent 70%)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(125% 95% at 50% 48%, transparent 52%, rgba(12,9,7,.82) 100%)}
+.hero-inner{position:relative;z-index:2;padding:120px 24px 90px}
+.hero-logo{height:118px;margin:0 auto 38px}
+.hero h1{font-size:clamp(2.3rem,6vw,3.7rem);color:var(--text);font-weight:700;margin-bottom:22px}
+.hero p{color:var(--stone-bright);font-size:clamp(1.02rem,2.3vw,1.22rem);max-width:42ch;margin:0 auto 40px;font-weight:300}
+.hero-cta{display:flex;gap:15px;justify-content:center;flex-wrap:wrap}
+
+/* ---------- Pillars ---------- */
+.pillars{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.pillar{background:var(--bg-2);border:1px solid var(--line-soft);border-radius:var(--radius);
+  padding:38px 18px;text-align:center;transition:transform .25s,border-color .25s,background .25s}
+.pillar:hover{transform:translateY(-6px);border-color:var(--stone);background:var(--bg-3)}
+.pillar .ic{width:46px;height:46px;margin:0 auto 20px;color:var(--stone)}
+.pillar .ic svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.5}
+.pillar h3{font-size:1.15rem;color:var(--text);font-weight:500}
+
+/* ---------- Episodes ---------- */
+.episodes{background:var(--bg);border-top:1px solid var(--line-soft)}
+.ep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.ep{background:var(--bg-2);border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden;
+  transition:transform .25s,border-color .25s}
+.ep:hover{transform:translateY(-6px);border-color:var(--stone)}
+.ep .thumb{position:relative;aspect-ratio:16/9;overflow:hidden}
+.ep .thumb img{width:100%;height:100%;object-fit:cover;filter:brightness(.82)}
+.ep .thumb .play{position:absolute;top:50%;inset-inline-start:50%;transform:translate(50%,-50%);
+  width:54px;height:54px;border-radius:50%;background:rgba(24,20,16,.55);border:1px solid var(--stone);
+  display:grid;place-items:center;color:var(--stone);backdrop-filter:blur(2px)}
+.ep .thumb .play svg{width:18px;height:18px;fill:currentColor}
+.ep .thumb .dur{position:absolute;bottom:12px;inset-inline-start:12px;font-size:.78rem;color:var(--stone-bright);
+  background:rgba(12,9,7,.72);padding:3px 10px;border-radius:6px;letter-spacing:.5px}
+.ep .body{padding:24px}
+.ep .body h3{font-size:1.18rem;color:var(--text);font-weight:600;margin-bottom:10px}
+.ep .body p{color:var(--muted);font-size:.94rem;margin-bottom:16px}
+.ep .body .meta{color:var(--stone);font-size:.83rem;font-weight:500}
+
+/* ---------- About ---------- */
+.about{background:var(--bg-2);border-block:1px solid var(--line-soft)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about .img-wrap{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+.about .img-wrap img{width:100%;height:100%;max-height:420px;object-fit:cover;display:block}
+.about h2{font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:22px;color:var(--text)}
+.about p{color:var(--muted);font-size:1.08rem;margin-bottom:28px;max-width:46ch}
+
+/* ---------- Community ---------- */
+.community{background:var(--bg)}
+.comm-card{background:var(--bg-2);border:1px solid var(--line);border-radius:20px;padding:48px;
+  display:flex;align-items:center;justify-content:space-between;gap:44px;flex-wrap:wrap}
+.comm-icon{flex:0 0 auto;width:104px;height:104px;border-radius:50%;border:1px solid var(--line);
+  display:grid;place-items:center;color:var(--stone)}
+.comm-icon svg{width:48px;height:48px;stroke:currentColor;fill:none;stroke-width:1.4}
+.comm-body{flex:1;min-width:280px}
+.comm-body h2{font-size:clamp(1.5rem,3.4vw,2rem);color:var(--text);margin-bottom:10px}
+.comm-body p{color:var(--muted);margin-bottom:22px;font-size:1.04rem}
+.form-row{display:flex;gap:11px;flex-wrap:wrap;max-width:520px}
+.form-row input{flex:1;min-width:210px;background:var(--bg);border:1px solid var(--line);border-radius:10px;
+  padding:13px 18px;color:var(--text);font-family:inherit;font-size:1rem}
+.form-row input:focus{outline:none;border-color:var(--stone)}
+.form-msg{font-size:.9rem;margin-top:12px;min-height:1.1em}
+.form-msg.ok{color:#9ec6a3}.form-msg.err{color:#d49a8e}
+
+/* ---------- Footer ---------- */
+footer{background:#13100c;border-top:1px solid var(--line);padding:66px 0 30px}
+.foot-grid{display:flex;justify-content:space-between;gap:48px;flex-wrap:wrap;margin-bottom:46px}
+.foot-brand{max-width:300px}
+.foot-brand img{height:38px;margin-bottom:18px}
+.foot-brand p{color:var(--muted);font-size:.95rem;margin-bottom:20px}
+.socials{display:flex;gap:13px;margin-bottom:14px}
+.socials a{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;
+  color:var(--muted);transition:all .2s}
+.socials a:hover{color:var(--stone);border-color:var(--stone)}
+.socials a svg{width:17px;height:17px}
+.foot-handle{color:var(--muted-2);font-size:.9rem}
+.foot-links{display:flex;gap:64px;flex-wrap:wrap}
+.foot-col h4{font-size:.95rem;color:var(--text);font-weight:600;margin-bottom:18px}
+.foot-col a{display:block;color:var(--muted);margin-bottom:12px;font-size:.93rem;transition:color .2s}
+.foot-col a:hover{color:var(--stone)}
+.foot-bottom{border-top:1px solid var(--line);padding-top:26px;text-align:center;color:var(--muted-2);font-size:.86rem}
+
+/* ---------- Reveal ---------- */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- Responsive ---------- */
+@media(max-width:960px){
+  .pillars{grid-template-columns:repeat(3,1fr)}
+  .ep-grid{grid-template-columns:1fr 1fr}
+  .about-grid{grid-template-columns:1fr;gap:34px}
+  .about .img-wrap{order:-1}
+}
+@media(max-width:680px){
+  section{padding:68px 0}
+  .menu{position:fixed;inset:84px 0 auto 0;background:var(--bg-2);border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;gap:0;padding:8px 28px 22px;transform:translateY(-140%);transition:transform .3s}
+  .menu.open{transform:none}
+  .menu a{padding:14px 0;border-bottom:1px solid var(--line-soft)}
+  .menu a.active::after{display:none}
+  .nav-toggle{display:block}
+  .pillars{grid-template-columns:repeat(2,1fr)}
+  .ep-grid{grid-template-columns:1fr}
+  .comm-card{flex-direction:column;text-align:center}
+  .form-row{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header id="header">
+  <div class="wrap nav">
+    <a href="#home" class="brand" aria-label="قوة"><img src="assets/logo-stone.png" alt="قوة"></a>
+    <nav class="menu" id="menu">
+      <a href="#home" class="active">الرئيسية</a>
+      <a href="#episodes">الحلقات</a>
+      <a href="articles.html">المقالات</a>
+      <a href="#about">عن قوة</a>
+      <a href="#community">انضم إلينا</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="القائمة">☰</button>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <img class="hero-logo" src="assets/logo-stone.png" alt="قوة">
+    <h1>تقوية الفرد المسلم</h1>
+    <p>مشروع إعلامي وبودكاست لبناء القوة في الإيمان، النفس، العقل، الجسد، والعمل.</p>
+    <div class="hero-cta">
+      <a href="#pillars" class="btn">تعرّف على المحاور</a>
+      <a href="#episodes" class="btn primary"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> استمع للحلقات</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PILLARS ===== -->
+<section id="pillars">
+  <div class="wrap">
+    <h2 class="sec-title reveal">محاور القوة</h2>
+    <div class="pillars">
+      <div class="pillar reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 21V11a7 7 0 0 1 14 0v10"/><path d="M3 21h18"/></svg></div><h3>الإيمان</h3></div>
+      <div class="pillar reveal"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2"/></svg></div><h3>النفس</h3></div>
+      <div class="pillar reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9.5 3A2.5 2.5 0 0 0 7 5.5 2.5 2.5 0 0 0 4.5 8 2.5 2.5 0 0 0 4 13a2.5 2.5 0 0 0 .5 4.5A2.5 2.5 0 0 0 7 20a2.5 2.5 0 0 0 2.5 1.5V3z"/><path d="M14.5 3A2.5 2.5 0 0 1 17 5.5 2.5 2.5 0 0 1 19.5 8 2.5 2.5 0 0 1 20 13a2.5 2.5 0 0 1-.5 4.5A2.5 2.5 0 0 1 17 20a2.5 2.5 0 0 1-2.5 1.5V3z"/></svg></div><h3>العقل</h3></div>
+      <div class="pillar reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20c0-9 6-15 16-16C20 13 14 20 4 20z"/><path d="M4 20C8 14 12 11 17 8.5"/></svg></div><h3>الجسد</h3></div>
+      <div class="pillar reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg></div><h3>العمل</h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EPISODES ===== -->
+<section class="episodes" id="episodes">
+  <div class="wrap">
+    <h2 class="sec-title reveal">حلقات مميزة</h2>
+    <div class="ep-grid">
+      <article class="ep reveal">
+        <div class="thumb"><img src="assets/ep1.jpg" alt=""><span class="dur">٥٢:٤٨</span><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>
+        <div class="body"><h3>استعادة قلب المسلم</h3><p>كيف تعود للاتصال بالله وتبني حياة متوازنة في زمن الانشغال.</p><div class="meta">الحلقة ١٣ · ١٢ مايو ٢٠٢٤</div></div>
+      </article>
+      <article class="ep reveal">
+        <div class="thumb"><img src="assets/ep2.jpg" alt=""><span class="dur">٤٧:١٦</span><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>
+        <div class="body"><h3>مقدمة إلى ثبات القلب</h3><p>أدوات عملية للتعامل مع التشتت والقلق في حياتك اليومية.</p><div class="meta">الحلقة ٢١ · ٢٨ أبريل ٢٠٢٤</div></div>
+      </article>
+      <article class="ep reveal">
+        <div class="thumb"><img src="assets/ep3.jpg" alt=""><span class="dur">١:٠٢:٣١</span><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>
+        <div class="body"><h3>العمل عبادة وعمارة</h3><p>فهم أعمق للنية والإتقان والأثر في مجال عملك.</p><div class="meta">الحلقة ١٩ · ١٤ أبريل ٢٠٢٤</div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="img-wrap reveal"><img src="assets/about.jpg" alt="قوة"></div>
+    <div class="reveal">
+      <h2>عن قوة</h2>
+      <p>نحن مشروع إعلامي وبودكاست نسعى لتقوية الفرد المسلم في جوانب الحياة المختلفة، عبر محتوى أصيل وعميق يلهمك للثبات والنمو والتأثير.</p>
+      <a href="#community" class="btn">اقرأ المزيد</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COMMUNITY ===== -->
+<section class="community" id="community">
+  <div class="wrap">
+    <div class="comm-card reveal">
+      <div class="comm-body">
+        <h2>انضم إلى مجتمع قوة</h2>
+        <p>اشترك لتصلك الحلقات الجديدة والمقالات الملهمة مباشرة.</p>
+        <form id="newsletterForm">
+          <div class="form-row">
+            <input type="email" name="email" placeholder="البريد الإلكتروني" required aria-label="البريد الإلكتروني">
+            <button type="submit" class="btn primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg> اشترك الآن</button>
+          </div>
+          <div class="form-msg" id="newsletterMsg" role="status"></div>
+        </form>
+      </div>
+      <div class="comm-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><circle cx="16.5" cy="9" r="2.6"/><path d="M3 19a6 6 0 0 1 12 0"/><path d="M14.5 19a5 5 0 0 1 6.5-4.2"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="assets/logo-stone.png" alt="قوة">
+        <p>مشروع إعلامي وبودكاست لتقوية الفرد المسلم في جوانب الحياة المختلفة.</p>
+        <div class="socials">
+          <a href="#" data-yt aria-label="بودكاست"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></a>
+          <a href="#" data-yt aria-label="يوتيوب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="6" width="19" height="12" rx="4"/><path d="M10.5 9.5l4.5 2.5-4.5 2.5z" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" aria-label="إكس"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4l16 16M20 4 4 20"/></svg></a>
+          <a href="#" data-ig aria-label="إنستغرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg></a>
+        </div>
+        <div class="foot-handle">@QowwahOfficial</div>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col"><h4>تصفح</h4><a href="#home">الرئيسية</a><a href="#episodes">الحلقات</a><a href="articles.html">المقالات</a><a href="#about">عن قوة</a><a href="#community">انضم إلينا</a></div>
+        <div class="foot-col"><h4>محاور القوة</h4><a href="#pillars">الإيمان</a><a href="#pillars">النفس</a><a href="#pillars">العقل</a><a href="#pillars">الجسد</a><a href="#pillars">العمل</a></div>
+        <div class="foot-col"><h4>الموارد</h4><a href="#">المدونة</a><a href="#">قائمة القراءة</a><a href="#">دليل البداية</a><a href="#">الأسئلة الشائعة</a></div>
+      </div>
+    </div>
+    <div class="foot-bottom">جميع الحقوق محفوظة © قوة <span id="year">٢٠٢٤</span></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/config.js"></script>
+<script>
+const CONFIG={FORMSPREE_ENDPOINT:"",CONTACT_EMAIL:"salam@qowwah.com",YOUTUBE_URL:"",INSTAGRAM_URL:"https://instagram.com/qowwahofficial"};
+const header=document.getElementById('header');
+addEventListener('scroll',()=>header.classList.toggle('scrolled',scrollY>10));
+const menu=document.getElementById('menu');
+document.getElementById('navToggle').addEventListener('click',()=>menu.classList.toggle('open'));
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+const yr=new Date().getFullYear().toString();
+document.getElementById('year').textContent=yr.replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+document.querySelectorAll('[data-yt]').forEach(a=>{if(CONFIG.YOUTUBE_URL)a.href=CONFIG.YOUTUBE_URL});
+document.querySelectorAll('[data-ig]').forEach(a=>{if(CONFIG.INSTAGRAM_URL)a.href=CONFIG.INSTAGRAM_URL});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---- Supabase: load latest episodes (keeps static cards as fallback) ---- */
+(function(){
+  const cfg=window.QOWWAH_CONFIG||{};
+  if(!cfg.SUPABASE_URL||!cfg.SUPABASE_ANON_KEY||!window.supabase) return;
+  const sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
+  const AR='٠١٢٣٤٥٦٧٨٩', ar=s=>String(s).replace(/[0-9]/g,d=>AR[+d]);
+  const MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  const fmtDate=d=>{if(!d)return'';const p=String(d).split('-');return p.length<3?d:ar(parseInt(p[2],10))+' '+MON[parseInt(p[1],10)-1]+' '+ar(p[0]);};
+  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+  function card(e){
+    const dur=e.duration?`<span class="dur">${ar(esc(e.duration))}</span>`:'';
+    const thumb=esc(e.thumbnail_url||'assets/ep1.jpg');
+    const meta=[e.episode_number?('الحلقة '+ar(e.episode_number)):'',fmtDate(e.published_date)].filter(Boolean).join(' · ');
+    const inner=`<div class="thumb"><img src="${thumb}" alt="">${dur}<span class="play">${PLAY}</span></div>
+      <div class="body"><h3>${esc(e.title)}</h3><p>${esc(e.description)}</p><div class="meta">${meta}</div></div>`;
+    const art=document.createElement('article');art.className='ep reveal in';
+    art.innerHTML=e.media_url?`<a href="${esc(e.media_url)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">${inner}</a>`:inner;
+    return art;
+  }
+  sb.from('qowwah_episodes').select('*').eq('published',true)
+    .order('sort_order',{ascending:false}).order('published_date',{ascending:false}).limit(3)
+    .then(({data,error})=>{
+      if(error||!data||!data.length)return;
+      const grid=document.querySelector('#episodes .ep-grid');
+      if(grid){grid.innerHTML='';data.forEach(e=>grid.appendChild(card(e)));}
+    });
+})();
+document.getElementById('newsletterForm').addEventListener('submit',async e=>{
+  e.preventDefault();const form=e.target,msg=document.getElementById('newsletterMsg');
+  const data=Object.fromEntries(new FormData(form).entries());
+  msg.className='form-msg';msg.textContent='جارٍ الإرسال…';
+  if(CONFIG.FORMSPREE_ENDPOINT){try{const r=await fetch(CONFIG.FORMSPREE_ENDPOINT,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)});if(r.ok){form.reset();msg.className='form-msg ok';msg.textContent='تم الاشتراك، شكرًا لك!';return}}catch(x){}}
+  const body=encodeURIComponent('email: '+(data.email||''));
+  window.location.href=`mailto:${CONFIG.CONTACT_EMAIL}?subject=${encodeURIComponent('[اشتراك النشرة] قوة')}&body=${body}`;
+  msg.className='form-msg ok';msg.textContent='سيتم فتح تطبيق البريد لإتمام الاشتراك.';
+});
+</script>
+</body>
+</html>
